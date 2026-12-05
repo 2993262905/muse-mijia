@@ -1,3 +1,5 @@
+![muse-mijia](promo.webp)
+
 # muse-mijia
 
 让 Meta Muse 控制米家设备。
