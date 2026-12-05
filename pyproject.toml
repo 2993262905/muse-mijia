@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-mijia"
+version = "0.1.2"
+description = "Let Meta Muse control Xiaomi Mijia devices through the Mijia cloud"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = ["mijiaAPI>=5.0,<5.1"]
+
+[project.scripts]
+muse-mijia = "muse_mijia.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

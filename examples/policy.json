@@ -1,0 +1,16 @@
+{
+  "reset_minutes": 60,
+  "types": {
+    "air-conditioner": {
+      "props": {
+        "target-temperature": {"step": 2},
+        "mode": "ask"
+      }
+    },
+    "light": {
+      "props": {
+        "on": "free"
+      }
+    }
+  }
+}
