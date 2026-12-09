@@ -302,7 +302,7 @@ def do_set(api, dev, prop_name, raw, confirmed):
 
     result = api.set_devices_prop({"did": dev["did"], **prop["method"], "value": value})
     if result.get("code", 0) not in (0, 1):
-        raise Fail("set_failed", result.get("message", "设置失败"), code=result.get("code"))
+        raise Fail("set_failed", result.get("message", "设置失败"), api_code=result.get("code"))
     if confirmed:
         rebase(state, key, value)
     else:
@@ -333,6 +333,8 @@ def do_action(api, dev, action_name, params, confirmed):
     rule = rule_for(policy, dev["type"], "actions", act["name"])
     key = f"{dev['did']}:on" if act["name"] == "toggle" else f"{dev['did']}:action:{act['name']}"
     summary = f"让{dev['room'] or ''}{dev['name']}执行 {act['name']}"
+    if params is not None:
+        summary += f"，参数 {json.dumps(params, ensure_ascii=False)}"
     if not confirmed:
         if dev["risk"] == "confirm":
             reason = f"{dev['type']} 类设备每次都需要确认"
@@ -349,7 +351,7 @@ def do_action(api, dev, action_name, params, confirmed):
         payload["value"] = params
     result = api.run_action(payload)
     if result.get("code", 0) not in (0, 1):
-        raise Fail("action_failed", result.get("message", "执行失败"), code=result.get("code"))
+        raise Fail("action_failed", result.get("message", "执行失败"), api_code=result.get("code"))
     if confirmed:
         rebase(state, key, None)
     else:

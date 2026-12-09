@@ -10,7 +10,7 @@
 
 ## 为什么做这个
 
-Muse 官方技能库里有涂鸦、飞利浦 Hue、Google Home，没有米家。Muse Home Link 只在美国发放。国内大部分智能家居是米家，这个项目补上这一块。
+Muse Gadget SDK 的社区技能库里有涂鸦、飞利浦 Hue、Google Home，没有米家。Muse Home Link 只在美国发放。国内大部分智能家居是米家，这个项目补上这一块。
 
 ## 它能做什么
 
@@ -26,10 +26,10 @@ Muse 官方技能库里有涂鸦、飞利浦 Hue、Google Home，没有米家。
 需要一台 Muse 能执行命令的 Linux 机器，比如装了 Muse Gadget Linux SDK 的树莓派或旧电脑，Python 3.10 以上。
 
 ```sh
-pipx install git+https://github.com/2993262905/muse-mijia
+pipx install git+https://github.com/2993262905/muse-mijia@v0.1.2
 ```
 
-然后把 `skill/gadget-xiaomi-mijia-cloud-devices/SKILL.md` 发给你的 Muse，或者直接把本仓库链接发给它。
+技能文件用 Muse Gadget SDK 社区技能库里的那份（facebookincubator/muse-gadget-sdk 的 `skills/` 目录，`gadget-xiaomi-mijia-cloud-devices`），本仓库 `skill/` 目录下也有一份相同的。
 
 ## 命令
 
@@ -118,7 +118,7 @@ Control Xiaomi Mijia (Mi Home) devices from Meta Muse through the Mijia cloud.
 Install on a Linux host Muse can run commands on (Python 3.10+):
 
 ```sh
-pipx install git+https://github.com/2993262905/muse-mijia
+pipx install git+https://github.com/2993262905/muse-mijia@v0.1.2
 ```
 
-Then give your Muse the skill in `skill/gadget-xiaomi-mijia-cloud-devices/SKILL.md`. Every command prints one JSON object. Licensed GPL-3.0. Not affiliated with Xiaomi or Meta.
+Then give your Muse the copy of the skill catalogued in the Muse Gadget SDK community catalog (facebookincubator/muse-gadget-sdk, under `skills/`); an identical copy lives in this repo under `skill/`. Every command prints one JSON object. Licensed GPL-3.0. Not affiliated with Xiaomi or Meta.
