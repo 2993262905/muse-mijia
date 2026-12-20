@@ -6,11 +6,13 @@
 
 扫码登录米家账号后，Muse 可以查看家里的设备和房间，开关灯、调亮度、调空调、跑场景。走米家云端，不需要设备在同一个局域网，也不需要抓 token。
 
+✅ 已收录进 [Muse Gadget SDK 社区技能目录](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md)（Gateways and firmware families 栏，技能名 [Xiaomi Mijia cloud devices](https://github.com/meta/muse-gadget-sdk/blob/main/skills/gadget-xiaomi-mijia-cloud-devices/SKILL.md)），PR [#632](https://github.com/meta/muse-gadget-sdk/pull/632) 已合并。
+
 [English](#english)
 
 ## 为什么做这个
 
-Muse Gadget SDK 的社区技能库里有涂鸦、飞利浦 Hue、Google Home，没有米家。Muse Home Link 只在美国发放。国内大部分智能家居是米家，这个项目补上这一块。
+Muse Gadget SDK 的社区技能目录里有涂鸦、飞利浦 Hue、Google Home，原来没有米家。Muse Home Link 只在美国发放。国内大部分智能家居是米家，这个项目补上这一块，现已收录进社区技能目录。
 
 ## 它能做什么
 
@@ -29,7 +31,7 @@ Muse Gadget SDK 的社区技能库里有涂鸦、飞利浦 Hue、Google Home，�
 pipx install git+https://github.com/2993262905/muse-mijia@v0.1.2
 ```
 
-技能文件用 Muse Gadget SDK 社区技能库里的那份（facebookincubator/muse-gadget-sdk 的 `skills/` 目录，`gadget-xiaomi-mijia-cloud-devices`），本仓库 `skill/` 目录下也有一份相同的。
+技能文件用 Muse Gadget SDK 社区技能目录里的那份（[meta/muse-gadget-sdk](https://github.com/meta/muse-gadget-sdk/blob/main/skills/gadget-xiaomi-mijia-cloud-devices/SKILL.md)），本仓库 `skill/` 目录下也有一份相同的。
 
 ## 命令
 
@@ -108,6 +110,8 @@ $ muse-mijia set 123456789 brightness 60
 
 Control Xiaomi Mijia (Mi Home) devices from Meta Muse through the Mijia cloud.
 
+✅ Listed in the [Muse Gadget SDK community skill catalog](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md) as [Xiaomi Mijia cloud devices](https://github.com/meta/muse-gadget-sdk/blob/main/skills/gadget-xiaomi-mijia-cloud-devices/SKILL.md) (PR [#632](https://github.com/meta/muse-gadget-sdk/pull/632), merged).
+
 - QR login that works without a terminal: Muse sends you the QR image, you scan it in the Mi Home app
 - List devices with room, type and online state
 - Read and write properties, validated against the MIoT spec, with readback after every write
@@ -121,4 +125,5 @@ Install on a Linux host Muse can run commands on (Python 3.10+):
 pipx install git+https://github.com/2993262905/muse-mijia@v0.1.2
 ```
 
-Then give your Muse the copy of the skill catalogued in the Muse Gadget SDK community catalog (facebookincubator/muse-gadget-sdk, under `skills/`); an identical copy lives in this repo under `skill/`. Every command prints one JSON object. Licensed GPL-3.0. Not affiliated with Xiaomi or Meta.
+Then give your Muse the copy of the skill catalogued in the Muse Gadget SDK community catalog (meta/muse-gadget-sdk, under `skills/`); an identical copy lives in this repo under `skill/`. Every command prints one JSON object. Licensed GPL-3.0. Not affiliated with Xiaomi or Meta.
+
