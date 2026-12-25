@@ -108,3 +108,12 @@ def test_lock_cannot_be_changed(lock_env, capsys):
     assert run(["action", "9", "lock-action"], capsys)["error"] == "status_only"
     spec = run(["spec", "9"], capsys)
     assert [p["name"] for p in spec["properties"]] == ["door-state"] and spec["actions"] == []
+
+
+def test_invalid_policy_file_blocks_set(env, capsys):
+    cli.POLICY_FILE.write_text('{"types": {"air-conditioner": {"props": {"mode": "freee"}}}}')
+    out = run(["set", "1", "target-temperature", "25"], capsys)
+    assert out["error"] == "invalid_policy"
+    assert "air-conditioner.props.mode" in out["message"]
+    assert env.values[(2, 4)] == 26.0
+    assert run(["limits"], capsys)["error"] == "invalid_policy"

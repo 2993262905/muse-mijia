@@ -51,6 +51,13 @@ def secure_auth_file():
         os.chmod(AUTH_FILE, 0o600)
 
 
+def current_policy():
+    try:
+        return load_policy(POLICY_FILE)
+    except ValueError as e:
+        raise Fail("invalid_policy", str(e))
+
+
 def load_state():
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text())
@@ -286,7 +293,7 @@ def do_set(api, dev, prop_name, raw, confirmed):
         return {"ok": True, "device": dev["name"], "prop": prop["name"],
                 "value": value, "verified": True, "changed": False}
 
-    policy = load_policy(POLICY_FILE)
+    policy = current_policy()
     state = load_state()
     key = f"{dev['did']}:{prop['name']}"
     summary = f"把{dev['room'] or ''}{dev['name']}的 {prop['name']} 从 {before} 改成 {value}"
@@ -328,7 +335,7 @@ def do_action(api, dev, action_name, params, confirmed):
     except KeyError as e:
         raise Fail("unknown_action", str(e.args[0]))
 
-    policy = load_policy(POLICY_FILE)
+    policy = current_policy()
     state = load_state()
     rule = rule_for(policy, dev["type"], "actions", act["name"])
     key = f"{dev['did']}:on" if act["name"] == "toggle" else f"{dev['did']}:action:{act['name']}"
@@ -432,7 +439,7 @@ def cmd_confirm(args):
 
 
 def cmd_limits(args):
-    policy = load_policy(POLICY_FILE)
+    policy = current_policy()
     return {"ok": True, "policy": policy, "custom_file": str(POLICY_FILE)}
 
 

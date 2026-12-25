@@ -44,18 +44,59 @@ def base_name(name):
     return re.sub(r"(-\d+)+$", "", name)
 
 
+RULE_WORDS = ("free", "once", "ask")
+
+
+def _valid_rule(rule):
+    if rule in RULE_WORDS:
+        return True
+    return (isinstance(rule, dict) and set(rule) == {"step"}
+            and isinstance(rule["step"], (int, float))
+            and not isinstance(rule["step"], bool) and rule["step"] > 0)
+
+
 def load_policy(path):
     policy = copy.deepcopy(DEFAULT_POLICY)
-    if path.exists():
+    if not path.exists():
+        return policy
+    try:
         custom = json.loads(path.read_text())
-        for key in ("reset_minutes", "unlisted"):
-            if key in custom:
-                policy[key] = custom[key]
-        for kind, rules in custom.get("types", {}).items():
-            slot = policy["types"].setdefault(kind, {})
-            for section in ("props", "actions"):
-                if section in rules:
-                    slot.setdefault(section, {}).update(rules[section])
+    except json.JSONDecodeError as e:
+        raise ValueError(f"policy.json 不是合法 JSON：{e}") from e
+    if not isinstance(custom, dict):
+        raise ValueError("policy.json 顶层必须是对象")
+    unknown = sorted(set(custom) - {"reset_minutes", "unlisted", "types"})
+    if unknown:
+        raise ValueError(f"policy.json 有不认识的键 {unknown}，可用 reset_minutes、unlisted、types")
+    if "reset_minutes" in custom:
+        minutes = custom["reset_minutes"]
+        if isinstance(minutes, bool) or not isinstance(minutes, (int, float)) or minutes <= 0:
+            raise ValueError("policy.json 的 reset_minutes 必须是正数")
+        policy["reset_minutes"] = minutes
+    if "unlisted" in custom:
+        if not _valid_rule(custom["unlisted"]):
+            raise ValueError(f"policy.json 的 unlisted 规则不合法：{custom['unlisted']!r}，"
+                             '可用 free、once、ask 或 {"step": 正数}')
+        policy["unlisted"] = custom["unlisted"]
+    types = custom.get("types", {})
+    if not isinstance(types, dict):
+        raise ValueError("policy.json 的 types 必须是对象")
+    for kind, rules in types.items():
+        if not isinstance(rules, dict):
+            raise ValueError(f"policy.json 里 {kind} 的规则必须是对象")
+        unknown = sorted(set(rules) - {"props", "actions"})
+        if unknown:
+            raise ValueError(f"policy.json 里 {kind} 有不认识的键 {unknown}，可用 props、actions")
+        slot = policy["types"].setdefault(kind, {})
+        for section in ("props", "actions"):
+            entries = rules.get(section, {})
+            if not isinstance(entries, dict):
+                raise ValueError(f"policy.json 里 {kind}.{section} 必须是对象")
+            for name, rule in entries.items():
+                if not _valid_rule(rule):
+                    raise ValueError(f"policy.json 里 {kind}.{section}.{name} 的规则不合法：{rule!r}，"
+                                     '可用 free、once、ask 或 {"step": 正数}')
+            slot.setdefault(section, {}).update(entries)
     return policy
 
 
