@@ -5,3 +5,7 @@ __pycache__/
 auth.json
 state.json
 audit.log
+
+.venv/
+dist/
+build/

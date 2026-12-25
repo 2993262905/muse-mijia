@@ -1,6 +1,41 @@
-![muse-mijia](promo.webp)
-
 # muse-mijia
+
+![CI](https://github.com/2993262905/muse-mijia/actions/workflows/ci.yml/badge.svg)
+![Skill Catalog](https://img.shields.io/badge/Muse%20Gadget%20SDK-community%20skill%20catalog-brightgreen)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue)
+
+> Let Meta Muse control Xiaomi Mijia (Mi Home) devices through the Mijia cloud — with hardware-style safety limits enforced in code, not left to AI discretion.
+
+- Listed in Meta's **Muse Gadget SDK community skill catalog** ([CATALOG.md](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md), reviewed and merged in [meta/muse-gadget-sdk#632](https://github.com/meta/muse-gadget-sdk/pull/632))
+- Cloud-only QR login (no LAN, no manual token extraction); all commands output structured JSON
+- **42 automated tests passing** in CI; hard safety caps (30-minute cumulative limits, per-device risk tiers, confirmation codes, locks status-only, cameras refused)
+
+[English](#english) · [中文](#中文)
+
+## English
+
+Control Xiaomi Mijia (Mi Home) devices from Meta Muse through the Mijia cloud.
+
+✅ Listed in the [Muse Gadget SDK community skill catalog](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md) as [Xiaomi Mijia cloud devices](https://github.com/meta/muse-gadget-sdk/blob/main/skills/gadget-xiaomi-mijia-cloud-devices/SKILL.md) (PR [#632](https://github.com/meta/muse-gadget-sdk/pull/632), merged).
+
+- QR login that works without a terminal: Muse sends you the QR image, you scan it in the Mi Home app
+- List devices with room, type and online state
+- Read and write properties, validated against the MIoT spec, with readback after every write
+- Run device actions and scenes
+- Change limits enforced by the CLI: power once per 30 minutes, AC temperature 1 degree, fan level 1 step; anything more returns a single-use confirm code
+- Risk tiers: plugs, heaters, valves and openers always need your confirmation; locks are status-only (locked or not), cameras are refused
+
+Install on a Linux host Muse can run commands on (Python 3.10+):
+
+```sh
+pipx install git+https://github.com/2993262905/muse-mijia@v0.1.2
+```
+
+Then give your Muse the copy of the skill catalogued in the Muse Gadget SDK community catalog (meta/muse-gadget-sdk, under `skills/`); an identical copy lives in this repo under `skill/`. Every command prints one JSON object. Licensed GPL-3.0. Not affiliated with Xiaomi or Meta.
+
+---
+
+## 中文
 
 让 Meta Muse 控制米家设备。
 
@@ -106,24 +141,4 @@ $ muse-mijia set 123456789 brightness 60
 
 本项目以 GPL-3.0 发布。米家云端接口为非官方接口，可能随时变化，仅供个人学习使用。本项目与小米、Meta 无关。
 
-## English
-
-Control Xiaomi Mijia (Mi Home) devices from Meta Muse through the Mijia cloud.
-
-✅ Listed in the [Muse Gadget SDK community skill catalog](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md) as [Xiaomi Mijia cloud devices](https://github.com/meta/muse-gadget-sdk/blob/main/skills/gadget-xiaomi-mijia-cloud-devices/SKILL.md) (PR [#632](https://github.com/meta/muse-gadget-sdk/pull/632), merged).
-
-- QR login that works without a terminal: Muse sends you the QR image, you scan it in the Mi Home app
-- List devices with room, type and online state
-- Read and write properties, validated against the MIoT spec, with readback after every write
-- Run device actions and scenes
-- Change limits enforced by the CLI: power once per 30 minutes, AC temperature 1 degree, fan level 1 step; anything more returns a single-use confirm code
-- Risk tiers: plugs, heaters, valves and openers always need your confirmation; locks are status-only (locked or not), cameras are refused
-
-Install on a Linux host Muse can run commands on (Python 3.10+):
-
-```sh
-pipx install git+https://github.com/2993262905/muse-mijia@v0.1.2
-```
-
-Then give your Muse the copy of the skill catalogued in the Muse Gadget SDK community catalog (meta/muse-gadget-sdk, under `skills/`); an identical copy lives in this repo under `skill/`. Every command prints one JSON object. Licensed GPL-3.0. Not affiliated with Xiaomi or Meta.
-
+#
