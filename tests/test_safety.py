@@ -75,3 +75,11 @@ def test_int_rejects_infinity():
     for raw in ("inf", "-inf", "nan", float("inf")):
         with pytest.raises(ValueError):
             _number(raw, "int")
+
+
+def test_uint_rejects_negative():
+    assert coerce_value(prop(range=None), "0") == 0
+    with pytest.raises(ValueError):
+        coerce_value(prop(range=None), "-1")
+    with pytest.raises(ValueError):
+        _number(-1, "uint")

@@ -55,6 +55,8 @@ def _number(raw, kind):
         num = float(str(raw).strip())
     if not math.isfinite(num):
         raise ValueError("需要有限的数字")
+    if kind == "uint" and num < 0:
+        raise ValueError("需要非负整数")
     if kind in ("int", "uint"):
         if num != int(num):
             raise ValueError("需要整数")
