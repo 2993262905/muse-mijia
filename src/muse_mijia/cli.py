@@ -59,9 +59,22 @@ def current_policy():
 
 
 def load_state():
-    if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text())
-    return {"changes": {}, "pending": {}}
+    if not STATE_FILE.exists():
+        return {"changes": {}, "pending": {}}
+    try:
+        state = json.loads(STATE_FILE.read_text())
+    except json.JSONDecodeError as e:
+        raise Fail("invalid_state", f"state.json 不是合法 JSON：{e}，为安全起见已停止，请检查或删除 {STATE_FILE}")
+    if not isinstance(state, dict):
+        raise Fail("invalid_state", f"state.json 顶层必须是对象，为安全起见已停止，请检查或删除 {STATE_FILE}")
+    for key in ("changes", "pending"):
+        if key in state and not isinstance(state[key], dict):
+            raise Fail("invalid_state", f"state.json 的 {key} 必须是对象，为安全起见已停止，请检查或删除 {STATE_FILE}")
+        state.setdefault(key, {})
+    bad_codes = state.get("bad_codes", 0)
+    if isinstance(bad_codes, bool) or not isinstance(bad_codes, int) or bad_codes < 0:
+        raise Fail("invalid_state", f"state.json 的 bad_codes 必须是非负整数，为安全起见已停止，请检查或删除 {STATE_FILE}")
+    return state
 
 
 def save_state(state):

@@ -117,3 +117,14 @@ def test_invalid_policy_file_blocks_set(env, capsys):
     assert "air-conditioner.props.mode" in out["message"]
     assert env.values[(2, 4)] == 26.0
     assert run(["limits"], capsys)["error"] == "invalid_policy"
+
+
+def test_corrupt_state_file_blocks_set(env, capsys):
+    cli.STATE_FILE.write_text("{not json")
+    out = run(["set", "1", "target-temperature", "25"], capsys)
+    assert out["error"] == "invalid_state"
+    assert env.values[(2, 4)] == 26.0
+    cli.STATE_FILE.write_text('{"changes": []}')
+    out = run(["set", "1", "target-temperature", "25"], capsys)
+    assert out["error"] == "invalid_state"
+    assert env.values[(2, 4)] == 26.0

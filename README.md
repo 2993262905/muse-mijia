@@ -8,7 +8,7 @@
 
 - Listed in Meta's **Muse Gadget SDK community skill catalog** ([CATALOG.md](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md), reviewed and merged in [meta/muse-gadget-sdk#632](https://github.com/meta/muse-gadget-sdk/pull/632))
 - Cloud-only QR login (no LAN, no manual token extraction); all commands output structured JSON
-- **43 automated tests passing** in CI; hard safety caps (30-minute cumulative limits, per-device risk tiers, confirmation codes, locks status-only, cameras refused)
+- **44 automated tests passing** in CI; hard safety caps (30-minute cumulative limits, per-device risk tiers, confirmation codes, locks status-only, cameras refused)
 
 [English](#english) · [中文](#中文)
 
@@ -122,7 +122,7 @@ $ muse-mijia set 123456789 brightness 60
 
 超出限制时命令不会执行，而是返回一个确认码和一句说明，Muse 把说明念给你，你同意后它再运行 `muse-mijia confirm <确认码>`。确认码 8 位，只对这一个改动有效，用一次就失效，5 分钟过期，连错 3 次清空所有待确认操作。
 
-想改规则就建 `~/.config/muse-mijia/policy.json`，只写要改的部分，参考 `examples/policy.json`。规则：`once` 一次，`{"step": 数字}` 最大幅度，`ask` 每次都问，`free` 不限制。policy.json 写错（JSON 不合法、键名拼错、规则值不对）时命令会报错停下并指出错在哪，不会悄悄按默认规则放行。
+想改规则就建 `~/.config/muse-mijia/policy.json`，只写要改的部分，参考 `examples/policy.json`。规则：`once` 一次，`{"step": 数字}` 最大幅度，`ask` 每次都问，`free` 不限制。policy.json 写错（JSON 不合法、键名拼错、规则值不对）时命令会报错停下并指出错在哪，不会悄悄按默认规则放行。记录改动和待确认操作的 state.json 损坏时同样报错停下，不会当成没有历史记录继续执行。
 
 所有改动、发出的确认码和输错的确认码都记在 `~/.config/muse-mijia/audit.log`。
 
