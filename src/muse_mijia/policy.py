@@ -1,5 +1,6 @@
 import copy
 import json
+import math
 import re
 import secrets
 import time
@@ -52,7 +53,8 @@ def _valid_rule(rule):
         return True
     return (isinstance(rule, dict) and set(rule) == {"step"}
             and isinstance(rule["step"], (int, float))
-            and not isinstance(rule["step"], bool) and rule["step"] > 0)
+            and not isinstance(rule["step"], bool)
+            and math.isfinite(rule["step"]) and rule["step"] > 0)
 
 
 def load_policy(path):
@@ -70,7 +72,8 @@ def load_policy(path):
         raise ValueError(f"policy.json 有不认识的键 {unknown}，可用 reset_minutes、unlisted、types")
     if "reset_minutes" in custom:
         minutes = custom["reset_minutes"]
-        if isinstance(minutes, bool) or not isinstance(minutes, (int, float)) or minutes <= 0:
+        if (isinstance(minutes, bool) or not isinstance(minutes, (int, float))
+                or not math.isfinite(minutes) or minutes <= 0):
             raise ValueError("policy.json 的 reset_minutes 必须是正数")
         policy["reset_minutes"] = minutes
     if "unlisted" in custom:

@@ -41,6 +41,9 @@ def test_custom_policy_merges_over_defaults(tmp_path):
     {"reset_minutes": 0},
     {"reset_minutes": -5},
     {"reset_minutes": True},
+    {"reset_minutes": float("inf")},
+    {"reset_minutes": float("-inf")},
+    {"reset_minutes": float("nan")},
     {"unlisted": "freee"},
     {"types": []},
     {"types": {"light": "free"}},
@@ -50,6 +53,8 @@ def test_custom_policy_merges_over_defaults(tmp_path):
     {"types": {"light": {"props": {"brightness": {"step": "20"}}}}},
     {"types": {"light": {"props": {"brightness": {"step": 0}}}}},
     {"types": {"light": {"props": {"brightness": {"step": True}}}}},
+    {"types": {"light": {"props": {"brightness": {"step": float("inf")}}}}},
+    {"types": {"light": {"props": {"brightness": {"step": float("nan")}}}}},
     {"types": {"light": {"props": {"brightness": {"step": 20, "extra": 1}}}}},
 ])
 def test_invalid_policy_rejected(tmp_path, custom):
