@@ -128,3 +128,18 @@ def test_corrupt_state_file_blocks_set(env, capsys):
     out = run(["set", "1", "target-temperature", "25"], capsys)
     assert out["error"] == "invalid_state"
     assert env.values[(2, 4)] == 26.0
+
+
+def test_malformed_state_entries_block_set(env, capsys):
+    bad_states = [
+        {"changes": {"1:on-2": 123}},
+        {"changes": {"1:on-2": {"baseline": True}}},
+        {"changes": {"1:on-2": {"baseline": True, "time": "soon"}}},
+        {"pending": {"abcd1234": {"command": {"op": "explode"}, "summary": "s", "time": 1}}},
+        {"pending": {"abcd1234": {"command": {"op": "set", "did": "1"}, "summary": "s", "time": 1}}},
+    ]
+    for bad in bad_states:
+        cli.STATE_FILE.write_text(json.dumps(bad))
+        out = run(["set", "1", "target-temperature", "25"], capsys)
+        assert out["error"] == "invalid_state", bad
+        assert env.values[(2, 4)] == 26.0

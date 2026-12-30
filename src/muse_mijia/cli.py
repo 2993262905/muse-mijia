@@ -1,6 +1,7 @@
 import argparse
 import json
 import logging
+import math
 import os
 import sys
 import time
@@ -58,6 +59,10 @@ def current_policy():
         raise Fail("invalid_policy", str(e))
 
 
+def _valid_time(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
 def load_state():
     if not STATE_FILE.exists():
         return {"changes": {}, "pending": {}}
@@ -74,6 +79,17 @@ def load_state():
     bad_codes = state.get("bad_codes", 0)
     if isinstance(bad_codes, bool) or not isinstance(bad_codes, int) or bad_codes < 0:
         raise Fail("invalid_state", f"state.json 的 bad_codes 必须是非负整数，为安全起见已停止，请检查或删除 {STATE_FILE}")
+    for key, record in state["changes"].items():
+        if not isinstance(record, dict) or "baseline" not in record or not _valid_time(record.get("time")):
+            raise Fail("invalid_state", f"state.json 的 changes.{key} 记录损坏，为安全起见已停止，请检查或删除 {STATE_FILE}")
+    required = {"set": ("did", "prop", "value"), "action": ("did", "action", "params"), "scene": ("scene",)}
+    for code, item in state["pending"].items():
+        command = item.get("command") if isinstance(item, dict) else None
+        if (not isinstance(item, dict) or not isinstance(command, dict)
+                or not isinstance(command.get("op"), str) or command.get("op") not in required
+                or any(field not in command for field in required.get(command.get("op"), ()))
+                or not isinstance(item.get("summary"), str) or not _valid_time(item.get("time"))):
+            raise Fail("invalid_state", f"state.json 的 pending.{code} 记录损坏，为安全起见已停止，请检查或删除 {STATE_FILE}")
     return state
 
 
