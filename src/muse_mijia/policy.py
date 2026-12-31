@@ -126,10 +126,12 @@ def check(policy, state, key, rule, before, value, now=None):
             return f"{policy['reset_minutes']} 分钟内已经自动改过一次"
         return None
     if isinstance(rule, dict) and "step" in rule:
-        if not isinstance(value, (int, float)) or isinstance(value, bool):
+        if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                or not math.isfinite(value)):
             return "这项设置每次都需要确认"
         baseline = record["baseline"] if record else before
-        if baseline is None:
+        if (not isinstance(baseline, (int, float)) or isinstance(baseline, bool)
+                or not math.isfinite(baseline)):
             return "读不到当前值，无法判断调整幅度"
         if abs(value - baseline) > rule["step"] + 1e-9:
             return f"自动调整最多 {rule['step']}，从 {baseline} 到 {value} 超出了"
@@ -172,3 +174,4 @@ def take_pending(state, code, now=None):
     if now - item["time"] >= PENDING_TTL:
         return None
     return item
+

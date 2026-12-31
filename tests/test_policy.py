@@ -55,6 +55,16 @@ def test_unknown_value_needs_ask():
     assert check(DEFAULT_POLICY, state, "d:m", "ask", 1, 2, now=1000)
 
 
+def test_step_rejects_non_finite_and_non_numeric():
+    state = fresh()
+    rule = {"step": 1}
+    for before, value in [(26, float("nan")), (26, float("inf")), (float("nan"), 25),
+                          ("26", 25), (True, 25), (26, "25")]:
+        assert check(DEFAULT_POLICY, state, "d:t", rule, before, value, now=1000), (before, value)
+    state["changes"]["d:t"] = {"baseline": "26", "time": 1000}
+    assert check(DEFAULT_POLICY, state, "d:t", rule, 26, 25, now=1100)
+
+
 def test_pending_single_use_and_expiry():
     state = fresh()
     code = add_pending(state, {"op": "set"}, "s", now=1000)
@@ -71,3 +81,4 @@ def test_bad_codes_clear_pending():
     for _ in range(3):
         take_pending(state, "00000000", now=1001)
     assert take_pending(state, code, now=1002) is None
+
