@@ -1,4 +1,6 @@
 import json
+import os
+import stat
 
 import pytest
 
@@ -128,6 +130,18 @@ def test_corrupt_state_file_blocks_set(env, capsys):
     out = run(["set", "1", "target-temperature", "25"], capsys)
     assert out["error"] == "invalid_state"
     assert env.values[(2, 4)] == 26.0
+
+
+@pytest.mark.skipif(not hasattr(os, "fchmod"), reason="POSIX file modes only")
+def test_private_files_tighten_existing_permissions(env):
+    cli.STATE_FILE.write_text("{}")
+    cli.AUDIT_FILE.write_text("")
+    os.chmod(cli.STATE_FILE, 0o644)
+    os.chmod(cli.AUDIT_FILE, 0o644)
+    cli.save_state({"changes": {}, "pending": {}})
+    cli.audit({"op": "set"})
+    assert stat.S_IMODE(cli.STATE_FILE.stat().st_mode) == 0o600
+    assert stat.S_IMODE(cli.AUDIT_FILE.stat().st_mode) == 0o600
 
 
 def test_malformed_state_entries_block_set(env, capsys):
