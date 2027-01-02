@@ -71,6 +71,12 @@ def test_find_by_name():
         find_by_name(items, "volume")
 
 
+def test_find_by_name_rejects_duplicates():
+    items = [{"name": "on"}, {"name": "on"}]
+    with pytest.raises(KeyError):
+        find_by_name(items, "on")
+
+
 def test_int_rejects_infinity():
     for raw in ("inf", "-inf", "nan", float("inf")):
         with pytest.raises(ValueError):

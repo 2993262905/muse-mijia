@@ -112,4 +112,6 @@ def find_by_name(items, name):
     if not matches:
         names = sorted({item["name"] for item in items})
         raise KeyError(f"没有 {name}，可用的有 {names}")
+    if len(matches) > 1:
+        raise KeyError(f"有多个 {name}，无法确定要操作哪一个")
     return matches[0]

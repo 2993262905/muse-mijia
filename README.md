@@ -8,7 +8,7 @@
 
 - Listed in Meta's **Muse Gadget SDK community skill catalog** ([CATALOG.md](https://github.com/meta/muse-gadget-sdk/blob/main/skills/CATALOG.md), reviewed and merged in [meta/muse-gadget-sdk#632](https://github.com/meta/muse-gadget-sdk/pull/632))
 - Cloud-only QR login (no LAN, no manual token extraction); all commands output structured JSON
-- **52 automated tests passing** in CI; hard safety caps (30-minute cumulative limits, per-device risk tiers, confirmation codes, locks status-only, cameras refused)
+- **53 automated tests passing** in CI; hard safety caps (30-minute cumulative limits, per-device risk tiers, confirmation codes, locks status-only, cameras refused)
 
 [English](#english) · [中文](#中文)
 
